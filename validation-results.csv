@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,525 raw rows deduplicate to 500 records; missing unit_price imputed; profit calculated without error,"Processed 525 raw rows -> 500 unique rows; gross profit=$278,579.36",PASS,"retail-sales-cleaned.csv (500 rows, gross_profit=$278,579.36)"
+T02,Missing or empty input,Pipeline halts cleanly and raises a descriptive ValueError instead of producing silent NaN/zero totals,Rejected empty input cleanly with ValueError: Input dataset is empty or None.,PASS,Python validation log: ValueError('Input dataset is empty or None.')
+T03,Constraint violation,Pipeline rejects non-positive quantity (quantity <= 0) with a constraint violation error,Blocked constraint violation with ValueError: Constraint violation: quantity must be positive (> 0).,PASS,Python validation log: ValueError('Constraint violation: quantity must be positive (> 0).')
